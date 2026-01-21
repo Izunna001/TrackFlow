@@ -21,14 +21,15 @@
     transition: all 0.5s ease;
     z-index: 10;
   }
-  .dot-current { background-color: #1e40af; } /* Dark blue */
+  .dot-intransit { background-color: #10b981; } /* green */
+  .dot-current { background-color: #fa0e0e; } /* Dark blue */
   .dot-other { background-color: #f59e0b; }   /* Yellow */
 
   .timeline-item { opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
   .timeline-item.show { opacity: 1; transform: translateY(0); }
 
-  .current-status { box-shadow: 0 0 8px rgba(30,64,175,.6), 0 0 16px rgba(30,64,175,.4); animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 6px rgba(30,64,175,.4);} 50% {box-shadow:0 0 18px rgba(30,64,175,.7);} 100%{box-shadow:0 0 6px rgba(30,64,175,.4);} }
+  .current-status { box-shadow: 0 0 8px rgba(175, 30, 30, 0.6), 0 0 16px rgba(175, 30, 30, 0.4); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 6px rgba(175, 30, 30, 0.4);} 50% {box-shadow:0 0 18px rgba(175, 30, 30, 0.7);} 100%{box-shadow:0 0 6px rgba(175, 30, 30, 0.4);} }
 
   .floating-label input:focus + label,
   .floating-label input:not(:placeholder-shown) + label {
@@ -38,7 +39,7 @@
     position: absolute; top:0.5rem; left:1rem; color:#9ca3af; pointer-events:none; transition:0.2s ease all; background-color:transparent; padding:0; border-radius:0.375rem;
   }
 
-  .progress-bar { position:absolute; left:-1px; top:0; width:4px; background-color:#1e40af; border-radius:9999px; z-index:1; transition:height 0.5s ease; }
+  .progress-bar { position:absolute; left:-1px; top:0; width:4px; background-color:#10b981; border-radius:9999px; z-index:1; transition:height 0.5s ease; }
 
   .price-badge { font-size:0.75rem; font-weight:600; padding:0.25rem 0.5rem; border-radius:9999px; white-space:nowrap; }
   .price-paid { background-color:#dbeafe; color:#1e40af; }
@@ -143,8 +144,8 @@ Track Parcel
 <script>
 const toggle = document.getElementById("theme-toggle");
 toggle.onclick = () => {
-document.documentElement.classList.toggle("dark");
-toggle.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+  document.documentElement.classList.toggle("dark");
+  toggle.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
 };
 
 const example = document.getElementById("example-track");
@@ -162,70 +163,79 @@ const recipientEmail = document.getElementById("recipient-email");
 const statusText = document.getElementById("current-status");
 
 form.addEventListener("submit", e => {
-e.preventDefault();
-timeline.innerHTML = "";
-progressBar.style.height = "0";
-statusSection.classList.remove("hidden");
+  e.preventDefault();
+  timeline.innerHTML = "";
+  progressBar.style.height = "0";
+  statusSection.classList.remove("hidden");
 
-if(input.value !== "TRK-2024-78945") {
-statusText.textContent = "Tracking number not found.";
-recipientInfo.classList.add("hidden");
-return;
-}
+  if(input.value !== "TRK-2024-78945") {
+    statusText.textContent = "Tracking number not found.";
+    recipientInfo.classList.add("hidden");
+    return;
+  }
 
-const result = {
-recipient: { name:"Esau Vega Rojas", phone:"+52 8134157087", email:"esauvega1@hotmail.com" },
-status: "In Transit",
-checkpoints: [
-{time:"2026-01-19T08:30:00Z", status:"In Transit", location:"Europe, Ukraine"},
-{time:"2026-01-21T12:00:00Z", status:"Processing", location:"Mexico, PA"},
-{time:"2026-01-22T15:30:00Z", status:"Out for Delivery", location:"Nuevo Leon, NL"},
-{time:"2026-01-22T18:00:00Z", status:"Delivered", location:"Juarez, J"}
-]
-};
+  const result = {
+    recipient: { name:"Esau Vega Rojas", phone:"+52 8134157087", email:"esauvega1@hotmail.com" },
+    status: "Processing", // CHANGED: current status is Processing
+    checkpoints: [
+      {time:"2026-01-19T08:30:00Z", status:"In Transit", location:"Europe, Ukraine"},
+      {time:"2026-01-21T12:50:00Z", status:"Processing", location:"Mexico, PA"},
+      {time:"2026-01-22T15:30:00Z", status:"Out for Delivery", location:"Nuevo Leon, NL"},
+      {time:"2026-01-22T18:00:00Z", status:"Delivered", location:"Juarez, J"}
+    ]
+  };
 
-recipientInfo.classList.remove("hidden");
-recipientName.textContent = result.recipient.name;
-recipientPhone.textContent = result.recipient.phone;
-recipientEmail.textContent = result.recipient.email;
-statusText.textContent = `Current Status: ${result.status}`;
+  recipientInfo.classList.remove("hidden");
+  recipientName.textContent = result.recipient.name;
+  recipientPhone.textContent = result.recipient.phone;
+  recipientEmail.textContent = result.recipient.email;
+  statusText.textContent = `Current Status: ${result.status}`;
 
-const currentIndex = result.checkpoints.findIndex(cp => cp.status.toLowerCase() === result.status.toLowerCase());
-const progressPercent = ((currentIndex+1)/result.checkpoints.length)*100;
+  const currentIndex = result.checkpoints.findIndex(cp => cp.status.toLowerCase() === result.status.toLowerCase());
+  const progressPercent = ((currentIndex+1)/result.checkpoints.length)*100;
 
-result.checkpoints.forEach((cp,index)=>{
-const li = document.createElement("li");
-li.className="relative pl-6 timeline-item bg-white dark:bg-gray-800 p-4 rounded shadow border";
-const isCurrent = index === currentIndex;
+  result.checkpoints.forEach((cp,index)=>{
+    const li = document.createElement("li");
+    li.className="relative pl-6 timeline-item bg-white dark:bg-gray-800 p-4 rounded shadow border";
+    const isCurrent = index === currentIndex;
 
-const priceText = index===0?"💰 $3,500 Paid":"💰 $0 Pending";
-const priceClass = index===0?"price-paid":"price-pending";
+    // Update prices
+    let priceText = "💰 $0 Pending";
+    let priceClass = "price-pending";
+    if(index === 0) { priceText = "💰 $3,500 Paid"; priceClass="price-paid"; }
+    if(index === 1) { priceText = "💰 ₱6,000 pending"; priceClass="price-pending"; } // CHANGED: Processing price
 
-li.innerHTML = `
-<span class="timeline-dot ${isCurrent?"dot-current current-status":"dot-other"}"></span>
-<div class="flex justify-between items-start">
-<div>
-<p class="font-semibold">${cp.status}</p>
-<p class="text-sm text-gray-500">${cp.location}</p>
-<p class="text-xs text-gray-400">${new Date(cp.time).toLocaleString()}</p>
-</div>
-<div class="flex flex-col items-end">
-<span class="price-badge ${priceClass}">${priceText}</span>
-</div>
-</div>
-`;
+    // Determine dot color
+    let dotClass = "dot-other"; // default yellow
+    if(isCurrent) dotClass = "dot-current current-status"; // current checkpoint
+    else if(cp.status === "In Transit") dotClass = "dot-intransit"; // CHANGED: green dot for In Transit
 
-timeline.appendChild(li);
+    li.innerHTML = `
+      <span class="timeline-dot ${dotClass}"></span>
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="font-semibold">${cp.status}</p>
+          <p class="text-sm text-gray-500">${cp.location}</p>
+          <p class="text-xs text-gray-400">${new Date(cp.time).toLocaleString()}</p>
+        </div>
+        <div class="flex flex-col items-end">
+          <span class="price-badge ${priceClass}">${priceText}</span>
+        </div>
+      </div>
+    `;
 
-setTimeout(()=>{
-li.classList.add("show");
-const dot = li.querySelector(".timeline-dot");
-dot.style.opacity=1;
-dot.style.transform="translateX(0)";
-if(isCurrent) progressBar.style.height = `${progressPercent}%`;
-}, index*300);
+    timeline.appendChild(li);
+
+    setTimeout(()=>{
+      li.classList.add("show");
+      const dot = li.querySelector(".timeline-dot");
+      dot.style.opacity=1;
+      dot.style.transform="translateX(0)";
+      if(isCurrent) progressBar.style.height = `${progressPercent}%`;
+    }, index*300);
+  });
 });
-});
+
 </script>
 </body>
 </html>
