@@ -142,6 +142,7 @@ Track Parcel
 </main>
 
 <script>
+  
 const toggle = document.getElementById("theme-toggle");
 toggle.onclick = () => {
   document.documentElement.classList.toggle("dark");
@@ -168,20 +169,20 @@ form.addEventListener("submit", e => {
   progressBar.style.height = "0";
   statusSection.classList.remove("hidden");
 
-  if(input.value !== "TRK-2024-78945") {
+  if(input.value !== "TRK-2448-2073") {
     statusText.textContent = "Tracking number not found.";
     recipientInfo.classList.add("hidden");
     return;
   }
 
   const result = {
-    recipient: { name:"Esau Vega Rojas", phone:"+52 8134157087", email:"esauvega1@hotmail.com" },
+    recipient: { name:"Emmanuel Chinaecherem Anyanwu", phone:"+234 8144022588", email:"emmanuelanyanwu@gmail.com" },
     status: "Processing", // CHANGED: current status is Processing
     checkpoints: [
-      {time:"2026-01-19T08:30:00Z", status:"In Transit", location:"Europe, Ukraine"},
-      {time:"2026-01-21T12:50:00Z", status:"Processing", location:"Mexico, PA"},
-      {time:"2026-01-22T15:30:00Z", status:"Out for Delivery", location:"Nuevo Leon, NL"},
-      {time:"2026-01-22T18:00:00Z", status:"Delivered", location:"Juarez, J"}
+      {time:"2026-01-18T08:30:00Z", status:"In Transit", location:"Europe, Ukraine"},
+      {time:"2026-01-20T12:50:00Z", status:"Processing", location:"Lagos Nigerial"},
+      {time:"2026-01-22T15:30:00Z", status:"Out for Delivery", location:"Imo State"},
+      {time:"2026-01-22T18:00:00Z", status:"Delivered", location:"Owerri"}
     ]
   };
 
@@ -202,8 +203,8 @@ form.addEventListener("submit", e => {
     // Update prices
     let priceText = "💰 $0 Pending";
     let priceClass = "price-pending";
-    if(index === 0) { priceText = "💰 $3,500 Paid"; priceClass="price-paid"; }
-    if(index === 1) { priceText = "💰 ₱6,000 pending"; priceClass="price-pending"; } // CHANGED: Processing price
+    if(index === 0) { priceText = "💰 $150 Paid"; priceClass="price-paid"; }
+    if(index === 1) { priceText = "💰 #17,450 pending"; priceClass="price-pending"; } // CHANGED: Processing price
 
     // Determine dot color
     let dotClass = "dot-other"; // default yellow
@@ -239,3 +240,15 @@ form.addEventListener("submit", e => {
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
